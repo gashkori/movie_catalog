@@ -1,0 +1,36 @@
+<div class="card">
+    <div class="card-body">
+
+        <div class="mb-2">
+            <div>Seach:</div>
+            <div class="input-group w-auto" style="width:200px">
+                <input style="width:200px" type="text" class="form-control" placeholder="Search..." [(ngModel)]="search"
+                    (input)="loadMovies()" />
+            </div>
+        </div>
+        <div *ngIf="data && data">
+            <table class="table table-bordered table-striped">
+                <thead>
+                    <tr>
+                        <th>Title</th>
+                        <th>Year</th>
+                        <th>Type</th>
+                        <th>Poster</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let movie of data">
+                        <td>{{ movie.Title }}</td>
+                        <td>{{ movie.Year }}</td>
+                        <td>{{ movie.Type }}</td>
+                        <td><a [routerLink]="['/detail', movie.imdbID]"><img [src]="movie.Poster" alt="Poster"
+                                    width="50" /></a></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <div *ngIf="!data">
+            No movie data loaded.
+        </div>
+    </div>
+</div>

@@ -1,0 +1,31 @@
+<div class="container-fluid">
+
+    <div class="row">
+        <div class="col-md-12">
+            <button class="btn btn-default" (click)="goBack()">Back</button>
+        </div>
+        <div class="col-md-12">
+            <h2>Movie Detail Page</h2>
+            <div class="card mb-3" *ngIf="movie">
+                <div class="row g-0">
+                    <div class="col-md-4 d-flex align-items-center justify-content-center">
+                        <img [src]="movie.Poster" class="img-fluid rounded-start" alt="{{movie.Title}} poster"
+                            style="max-width:300px; max-height:400px;">
+                    </div>
+                    <div class="col-md-8">
+                        <div class="card-body">
+                            <h3 class="card-title">{{ movie.Title }} ({{ movie.Year }})</h3>
+                            <p class="card-text"><strong>Plot:</strong> {{ movie.Plot }}</p>
+                            <p class="card-text"><strong>Genre:</strong> {{ movie.Genre }}</p>
+                            <p class="card-text"><strong>Director:</strong> {{ movie.Director }}</p>
+                            <p class="card-text"><strong>Actors:</strong> {{ movie.Actors }}</p>
+                            <p class="card-text"><strong>IMDB Rating:</strong> {{ movie.imdbRating }}</p>
+                            <p class="card-text"><strong>Language:</strong> {{ movie.Language }}</p>
+                            <p class="card-text"><strong>Country:</strong> {{ movie.Country }}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
